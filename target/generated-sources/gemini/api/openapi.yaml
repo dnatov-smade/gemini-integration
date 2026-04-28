@@ -1,0 +1,191 @@
+openapi: 3.0.3
+info:
+  description: Wrapper for Gemini 2.5 Flash content generation API
+  title: Google Gemini API
+  version: 1.0.0
+servers:
+- url: https://generativelanguage.googleapis.com/v1beta
+paths:
+  /models/gemini-2.5-flash:generateContent:
+    post:
+      description: Sends a prompt to Gemini 2.5 Flash and returns generated content.
+      operationId: generateContent
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/generateContent_request"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/generateContent_200_response"
+          description: Successful content generation
+        "400":
+          description: Invalid request
+        "401":
+          description: Unauthorized / Invalid API key
+        "500":
+          description: Server error
+      security:
+      - apiKey: []
+      summary: Generate content with Gemini 2.5 Flash
+      x-content-type: application/json
+      x-accepts:
+      - application/json
+components:
+  schemas:
+    generateContent_200_response_candidates_inner_content_parts_inner:
+      example:
+        text: I do not know.
+      properties:
+        text:
+          example: I do not know.
+          type: string
+      type: object
+    generateContent_200_response_usageMetadata:
+      example:
+        candidatesTokenCount: 5
+        promptTokensDetails:
+        - modality: TEXT
+          tokenCount: 34
+        - modality: TEXT
+          tokenCount: 34
+        thoughtsTokenCount: 362
+        totalTokenCount: 401
+        promptTokenCount: 34
+      properties:
+        promptTokenCount:
+          example: 34
+          type: integer
+        candidatesTokenCount:
+          example: 5
+          type: integer
+        totalTokenCount:
+          example: 401
+          type: integer
+        promptTokensDetails:
+          items:
+            $ref: "#/components/schemas/generateContent_200_response_usageMetadata_promptTokensDetails_inner"
+          type: array
+        thoughtsTokenCount:
+          example: 362
+          type: integer
+      type: object
+    generateContent_200_response_candidates_inner_content:
+      example:
+        role: model
+        parts:
+        - text: I do not know.
+        - text: I do not know.
+      properties:
+        parts:
+          items:
+            $ref: "#/components/schemas/generateContent_200_response_candidates_inner_content_parts_inner"
+          type: array
+        role:
+          example: model
+          type: string
+      type: object
+    generateContent_200_response_candidates_inner:
+      example:
+        finishReason: STOP
+        index: 0
+        content:
+          role: model
+          parts:
+          - text: I do not know.
+          - text: I do not know.
+      properties:
+        content:
+          $ref: "#/components/schemas/generateContent_200_response_candidates_inner_content"
+        finishReason:
+          example: STOP
+          type: string
+        index:
+          example: 0
+          type: integer
+      type: object
+    generateContent_200_response_usageMetadata_promptTokensDetails_inner:
+      example:
+        modality: TEXT
+        tokenCount: 34
+      properties:
+        modality:
+          example: TEXT
+          type: string
+        tokenCount:
+          example: 34
+          type: integer
+      type: object
+    generateContent_request:
+      properties:
+        contents:
+          items:
+            $ref: "#/components/schemas/generateContent_request_contents_inner"
+          type: array
+      type: object
+    generateContent_200_response:
+      example:
+        candidates:
+        - finishReason: STOP
+          index: 0
+          content:
+            role: model
+            parts:
+            - text: I do not know.
+            - text: I do not know.
+        - finishReason: STOP
+          index: 0
+          content:
+            role: model
+            parts:
+            - text: I do not know.
+            - text: I do not know.
+        modelVersion: gemini-2.5-flash
+        usageMetadata:
+          candidatesTokenCount: 5
+          promptTokensDetails:
+          - modality: TEXT
+            tokenCount: 34
+          - modality: TEXT
+            tokenCount: 34
+          thoughtsTokenCount: 362
+          totalTokenCount: 401
+          promptTokenCount: 34
+        responseId: lswIaeWICdLOxN8Pu4P04Qs
+      properties:
+        candidates:
+          items:
+            $ref: "#/components/schemas/generateContent_200_response_candidates_inner"
+          type: array
+        usageMetadata:
+          $ref: "#/components/schemas/generateContent_200_response_usageMetadata"
+        modelVersion:
+          example: gemini-2.5-flash
+          type: string
+        responseId:
+          example: lswIaeWICdLOxN8Pu4P04Qs
+          type: string
+      type: object
+    generateContent_request_contents_inner_parts_inner:
+      properties:
+        text:
+          example: turn off the living room
+          type: string
+      type: object
+    generateContent_request_contents_inner:
+      properties:
+        parts:
+          items:
+            $ref: "#/components/schemas/generateContent_request_contents_inner_parts_inner"
+          type: array
+      type: object
+  securitySchemes:
+    apiKey:
+      in: header
+      name: x-goog-api-key
+      type: apiKey
+
